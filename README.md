@@ -1,7 +1,7 @@
 # 键盘录入模拟器 · keyboard-typer（Rust 版）
 
 [![CI](https://github.com/ycnaFancy/keyboard-typer/actions/workflows/ci.yml/badge.svg)](https://github.com/ycnaFancy/keyboard-typer/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/Biana0215/keyboard-typer?display_name=tag)](https://github.com/ycnaFancy/keyboard-typer/releases)
+[![Release](https://img.shields.io/github/v/release/ycnaFancy/keyboard-typer?display_name=tag)](https://github.com/ycnaFancy/keyboard-typer/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/rust-1.85%2B%20%C2%B7%20edition%202024-orange.svg)](Cargo.toml)
 
