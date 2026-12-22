@@ -1,7 +1,7 @@
 # 键盘录入模拟器 · keyboard-typer（Rust 版）
 
-[![CI](https://github.com/Biana0215/keyboard-typer/actions/workflows/ci.yml/badge.svg)](https://github.com/Biana0215/keyboard-typer/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/Biana0215/keyboard-typer?display_name=tag)](https://github.com/Biana0215/keyboard-typer/releases)
+[![CI](https://github.com/ycnaFancy/keyboard-typer/actions/workflows/ci.yml/badge.svg)](https://github.com/ycnaFancy/keyboard-typer/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Biana0215/keyboard-typer?display_name=tag)](https://github.com/ycnaFancy/keyboard-typer/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/rust-1.85%2B%20%C2%B7%20edition%202024-orange.svg)](Cargo.toml)
 
@@ -48,7 +48,7 @@
 
 ### 方式一：下载可执行文件
 
-1. 打开 [Releases](https://github.com/Biana0215/keyboard-typer/releases) 下载最新的 `keyboard-typer.exe`。
+1. 打开 [Releases](https://github.com/ycnaFancy/keyboard-typer/releases) 下载最新的 `keyboard-typer.exe`。
 2. 双击运行。若出现 SmartScreen 提示，选择「更多信息 → 仍要运行」。
 3. 在文本框粘贴内容 → 调整间隔与倒计时 → 点「开始录入 (F6)」→ 在倒计时内切到目标输入框并点好光标。
 
@@ -57,7 +57,7 @@
 需要 Windows 10 / 11 与 Rust 1.85 及以上（edition 2024）。
 
 ```bash
-git clone https://github.com/Biana0215/keyboard-typer.git
+git clone https://github.com/ycnaFancy/keyboard-typer.git
 cd keyboard-typer
 cargo run --release          # 启动图形界面
 cargo build --release        # 产物：target/release/keyboard-typer.exe
