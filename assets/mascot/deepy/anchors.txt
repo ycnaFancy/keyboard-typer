@@ -1,0 +1,16 @@
+idle 21 62 70 48
+happy 4 20 103 90
+sleeping 13 16 86 94
+thinking 11 24 90 86
+waking 14 18 84 92
+error 13 45 86 65
+notification 11 25 90 85
+music 8 30 95 80
+compacting 14 39 84 71
+tickle 15 45 81 65
+poke-left 10 43 91 67
+poke-right 15 43 82 67
+idle-spout 19 46 73 64
+idle-look 19 33 73 77
+conducting 5 10 102 100
+building 7 10 98 100

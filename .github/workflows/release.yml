@@ -1,0 +1,72 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+      - "V*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: build & publish
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Test
+        run: cargo test --all-targets
+
+      - name: Build release exe
+        run: cargo build --release
+
+      - name: Smoke test version resource
+        shell: pwsh
+        run: |
+          $exe = "target/release/keyboard-typer.exe"
+          $info = (Get-Item $exe).VersionInfo
+          Write-Host "ProductVersion: $($info.ProductVersion)"
+          if ($info.ProductVersion -notmatch '^\d+\.\d+\.\d+') {
+            throw "exe 缺少版本资源"
+          }
+          & $exe --version
+
+      - name: Checksum
+        shell: pwsh
+        run: |
+          $exe = "target/release/keyboard-typer.exe"
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash
+          $size = [math]::Round((Get-Item $exe).Length / 1MB, 2)
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item $exe dist/keyboard-typer.exe
+          "SHA256 (keyboard-typer.exe) = $hash" | Out-File -Encoding utf8 dist/SHA256SUMS.txt
+          "大小：$size MB" | Out-File -Append -Encoding utf8 dist/SHA256SUMS.txt
+
+      - name: Prepare release notes
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $cl = Get-Content -Raw -Encoding UTF8 CHANGELOG.md
+          $ver = $tag.TrimStart('v','V')
+          $m = [regex]::Match($cl, "(?ms)^## \[$([regex]::Escape($ver))\][^\n]*\n(.*?)(?=^## \[|\z)")
+          New-Item -ItemType Directory -Force build | Out-Null
+          if ($m.Success) { $m.Groups[1].Value.Trim() | Out-File -Encoding utf8 build/release_body.md }
+          else { "See CHANGELOG.md for $ver." | Out-File -Encoding utf8 build/release_body.md }
+
+      - name: Publish
+        uses: softprops/action-gh-release@v2
+        with:
+          body_path: build/release_body.md
+          files: |
+            dist/keyboard-typer.exe
+            dist/SHA256SUMS.txt
+          draft: false

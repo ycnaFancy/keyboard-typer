@@ -1,0 +1,21 @@
+# ---- Rust / Cargo ----
+/target/
+**/*.rs.bk
+*.pdb
+
+# ---- 本地产物与临时文件 ----
+.tmp/
+*.log
+*.tmp
+
+# ---- 编辑器 / 系统 ----
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 打包输出 ----
+/dist/

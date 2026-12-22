@@ -1,0 +1,14 @@
+idle 20 62 72 48
+compacting 11 62 90 48
+conducting 12 38 87 72
+error 20 35 72 75
+happy 5 29 102 81
+music 12 29 87 81
+notification 20 26 72 84
+sleeping 9 5 93 105
+thinking 12 2 87 108
+tickle 20 56 72 54
+waking 20 29 72 81
+idle-look 20 62 72 48
+idle-wave 20 47 72 63
+idle-laptop 5 41 102 69
