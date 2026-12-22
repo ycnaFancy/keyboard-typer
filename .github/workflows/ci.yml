@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest]
+        os: [windows-latest]
     steps:
       - uses: actions/checkout@v4
 
@@ -33,7 +33,6 @@ jobs:
         uses: Swatinem/rust-cache@v2
 
       - name: Format check
-        if: matrix.os == 'ubuntu-latest'
         run: cargo fmt --all -- --check
 
       - name: Clippy
@@ -46,18 +45,12 @@ jobs:
         run: cargo build --release
 
       - name: Smoke test CLI
-        shell: bash
+        shell: pwsh
         run: |
-          if [ "$RUNNER_OS" = "Windows" ]; then
-            ./target/release/keyboard-typer.exe --version
-            ./target/release/keyboard-typer.exe --help
-          else
-            # Linux 上仅验证 CLI 入口能编译链接；GUI 只支持 Windows
-            ./target/release/keyboard-typer --version
-          fi
+          ./target/release/keyboard-typer.exe --version
+          ./target/release/keyboard-typer.exe --help
 
       - name: Upload exe
-        if: matrix.os == 'windows-latest'
         uses: actions/upload-artifact@v4
         with:
           name: keyboard-typer-exe

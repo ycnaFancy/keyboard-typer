@@ -18,7 +18,7 @@ Rust 重写版。用 `egui`/`eframe`（glow / OpenGL）替代 tkinter，用纯 R
 - 命令行入口：`-V` / `--version` 输出版本，`-h` / `--help` 输出用法，未知参数给出错误并以退出码 2 结束。
 - 权限提示条：目标以更高权限运行时，除状态栏提示外还提供「以管理员身份重启」「暂不重启」「关闭提示」。
 - 单元测试 87 个，覆盖按键映射、标记解析、逐行程序、预览估算、设置校验、事件泵、引擎调度 / 重试 / 暂停 / 锁窗 / 续录与持久化；不依赖 Windows API 或 GUI。
-- GitHub Actions：`ci.yml` 在 Windows 与 Ubuntu 上跑 fmt / clippy（`-D warnings`）/ 测试 / release 构建并上传 exe；`release.yml` 在 `v*` tag 时生成 SHA256 并发布 Release。
+- GitHub Actions：`ci.yml` 在 Windows 上跑 fmt / clippy（`-D warnings`）/ 测试 / release 构建并上传 exe；`release.yml` 在 `v*` tag 时生成 SHA256 并发布 Release。
 
 ### 变更
 

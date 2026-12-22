@@ -266,7 +266,7 @@ cargo test --all-targets          # 87 个单元测试
 cargo build --release             # target/release/keyboard-typer.exe
 ```
 
-CI 会在 `windows-latest` 与 `ubuntu-latest` 上各跑一遍 clippy / 测试 / release 构建，并上传 Windows exe 产物。
+CI 在 `windows-latest` 上跑 fmt 检查 / clippy（`-D warnings`）/ 测试 / release 构建，并上传 Windows exe 产物。程序与链接依赖仅支持 Windows，Linux 不参与编译。
 
 ### 版本与发布
 
